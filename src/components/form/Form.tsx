@@ -1,9 +1,43 @@
+'use client';
+import { Data } from '@/lib/data';
 import './Form.css';
+import { useRouter } from 'next/navigation';
 
 export function Form() {
+  const router = useRouter();
+
+  async function handlesubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+
+    const newData: Data = {
+      access_key: formData.get('password') as string,
+      register_id: crypto.randomUUID(),
+      username: formData.get('username') as string
+    };
+
+    const res = await fetch('/api/registers/', {
+      method: 'POST',
+      body: JSON.stringify({ ...newData }),
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (!res.ok) {
+      alert('Error al crear registro');
+      return;
+    }
+
+    router.refresh();
+    router.push('/');
+  }
+
   return (
     <div className='glitch-form-wrapper'>
-      <form className='glitch-card'>
+      <form className='glitch-card' onSubmit={handlesubmit}>
         <div className='card-header'>
           <div className='card-title'>
             <svg
@@ -45,7 +79,7 @@ export function Form() {
           </div>
           <div className='form-group'>
             <input
-              type='password'
+              type='text'
               id='password'
               name='password'
               required={true}
