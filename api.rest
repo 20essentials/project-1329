@@ -2,7 +2,7 @@
 ### GET ALL REGISTERS
 GET http://localhost:3000/api/registers/
 
-### GET ONE REGISTER
+### GET A REGISTER
 GET http://localhost:3000/api/registers/e12dd8b4-9c22-46bb-9a1d-3eb1ad011111
 
 ### ADD A REGISTER

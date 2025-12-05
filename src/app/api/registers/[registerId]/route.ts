@@ -1,5 +1,4 @@
 import {
-  type Data,
   deleteRegister,
   getRegister,
   PartialData,
