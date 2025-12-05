@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { baseUrlServer } from '@/lib/serverUtils';
 import { type Data } from '@/lib/data';
 import Link from 'next/link';

@@ -5,7 +5,7 @@ import { Background } from '@/components/Background';
 import { Navbar } from '@/components/nav/navbar';
 
 export const metadata: Metadata = {
-  title: 'Rout Handlers',
+  title: 'Route Handlers',
   description: 'Practicing Route Handle with NextJs',
   icons: {
     icon: '/assets/favicon.png'
