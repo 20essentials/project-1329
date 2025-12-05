@@ -99,3 +99,11 @@ export async function updateRegister({
   });
   return true
 }
+export async function deleteRegister({
+  registerId
+}: {
+  registerId: Data['register_id'];
+}) {
+  data = data.filter(obj => (obj.register_id !== registerId));
+  return true
+}
