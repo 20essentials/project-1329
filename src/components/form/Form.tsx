@@ -153,7 +153,7 @@ export function Form() {
           </div>
         </form>
       </div>
-      {params.id && <Delete />}
+      {params.id && <Delete id={params.id as string} />}
     </>
   );
 }
