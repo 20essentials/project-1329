@@ -36,7 +36,7 @@ export function Form() {
               type='text'
               id='username'
               name='username'
-              required=''
+              required={true}
               placeholder=''
             />
             <label htmlFor='username' className='form-label' data-text='USERNAME'>
@@ -48,7 +48,7 @@ export function Form() {
               type='password'
               id='password'
               name='password'
-              required=''
+              required={true}
               placeholder=''
             />
             <label

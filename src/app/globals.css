@@ -55,3 +55,34 @@ body::-webkit-scrollbar-thumb {
     scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
   }
 }
+
+:root {
+  --color-1: #07a6a1;
+  --color-2: #fff8;
+}
+
+.home-cards {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20vmax, 1fr));
+  place-items: center;
+  place-content: center;
+  padding: 1.5vmax;
+  gap: 1.5vmax;
+}
+
+.card {
+  width: 100%;
+  padding: 1vmax;
+  background-color: var(--color-1);
+  color: var(--color-2);
+  border: 0.1vmax solid var(--color-2);
+  display: flex;
+  height: fit-content;
+  flex-direction: column;
+  gap: 0.8vmax;
+  font-size: 1.1vmax;
+  user-select: none;
+  cursor: pointer;
+}
