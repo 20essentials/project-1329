@@ -10,7 +10,15 @@ POST http://localhost:3000/api/registers/
 content-type: application/json
 
 {
-  "access_key": "AK-666-X666 ",
+  "access_key": "AK-666-X666",
   "register_id": "3986190d-b906-666-666-9bf3-0e583ee58b",
   "username": "Dominic Tyrell"
+}
+
+### UPDATE A REGISTER
+PUT http://localhost:3000/api/registers/e12dd8b4-9c22-46bb-9a1d-3eb1ad011111
+content-type: application/json
+
+{
+  "access_key": "AK-PAULA"
 }

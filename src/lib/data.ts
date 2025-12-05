@@ -94,7 +94,8 @@ export async function updateRegister({
   registerId: Data['register_id'];
 }) {
   data = data.map(obj => {
-    if (obj.register_id === registerId) return { ...obj, ...newData };
+    if (obj.register_id === registerId) return ({ ...obj, ...newData });
     return obj;
   });
+  return true
 }
