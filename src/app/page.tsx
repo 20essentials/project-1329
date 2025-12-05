@@ -2,7 +2,7 @@ import { baseUrlServer } from '@/lib/serverUtils';
 import { type Data } from '@/lib/data';
 
 export default async function Home() {
-  const resp = await fetch(baseUrlServer('/api/tasks'));
+  const resp = await fetch(baseUrlServer('/api/registers'));
   const data = (await resp.json()) as Data[];
   return (
     <section className='home-cards'>

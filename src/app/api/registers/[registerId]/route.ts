@@ -1,0 +1,25 @@
+import { type Data, getRegister, PartialData, updateRegister } from '@/lib/data';
+import { NextRequest, NextResponse } from 'next/server';
+
+export async function GET(
+  _: NextRequest,
+  { params }: RouteContext<'/api/registers/[registerId]'>
+) {
+  const { registerId } = await params;
+  const register = await getRegister({ registerId });
+  return NextResponse.json(register);
+}
+
+export async function PUT(
+  request: NextRequest,
+  { params }: RouteContext<'/api/registers/[registerId]'>
+) {
+  const { registerId } = await params;
+  const newData = (await request.json()) as PartialData;
+  try {
+    await updateRegister({ newData, registerId });
+    return NextResponse.json('Register Updated correctly');
+  } catch (err) {
+    return NextResponse.json(`Error updating ${err}`, { status: 400 });
+  }
+}

@@ -4,7 +4,9 @@ export interface Data {
   access_key: string;
 }
 
-export const data: Data[] = [
+export type PartialData = Partial<Data>;
+
+export let data: Data[] = [
   {
     register_id: '3986190d-b906-42ae-9bf3-0e583ee58bbe',
     access_key: 'AK-001-XY92',
@@ -69,4 +71,30 @@ export const data: Data[] = [
 
 export async function getData() {
   return data;
+}
+
+export async function getRegister({
+  registerId
+}: {
+  registerId: Data['register_id'];
+}) {
+  return data.find(obj => obj.register_id === registerId);
+}
+
+export async function addRegister({ newData }: { newData: Data }) {
+  data.push(newData);
+  return newData;
+}
+
+export async function updateRegister({
+  newData,
+  registerId
+}: {
+  newData: PartialData;
+  registerId: Data['register_id'];
+}) {
+  data = data.map(obj => {
+    if (obj.register_id === registerId) return { ...obj, ...newData };
+    return obj;
+  });
 }
