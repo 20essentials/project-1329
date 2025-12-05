@@ -5,6 +5,8 @@
   display: flex;
   flex-wrap: wrap;
   place-content: center;
+  flex-direction: column;
+  gap: 2vmax;
 }
 
 .glitch-form-wrapper {
